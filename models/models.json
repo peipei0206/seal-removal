@@ -1,0 +1,31 @@
+{
+  "_说明": "往里加一条模型就能在界面上选，不用改代码：把 .onnx 放进 models/，在这里加一项，刷新页面即可。size 是模型输入边长（全卷积模型可任意，建议用训练/验证尺寸），mean/std 是训练时的归一化参数，sigmoid 表示模型输出是 logit（需要过 sigmoid 变 0~1），留空则按已归一化的掩膜做自适应拉伸。",
+  "active": "sealnet_int8",
+  "order": ["sealnet_int8", "sealnet", "u2netp"],
+  "models": {
+    "sealnet": {
+      "label": "SealNet 全精度（印章专用·5.0MB）",
+      "file": "models/sealnet.onnx",
+      "size": 384,
+      "mean": [0.5, 0.5, 0.5],
+      "std": [0.5, 0.5, 0.5],
+      "sigmoid": true
+    },
+    "sealnet_int8": {
+      "label": "SealNet 量化（印章专用·1.3MB·最快）",
+      "file": "models/sealnet_int8.onnx",
+      "size": 384,
+      "mean": [0.5, 0.5, 0.5],
+      "std": [0.5, 0.5, 0.5],
+      "sigmoid": true
+    },
+    "u2netp": {
+      "label": "u2netp（通用显著性·4.4MB·只作对比）",
+      "file": "models/u2netp.onnx",
+      "size": 320,
+      "mean": [0.485, 0.456, 0.406],
+      "std": [0.229, 0.224, 0.225]
+    }
+  }
+}
+
