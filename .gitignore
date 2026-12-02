@@ -1,0 +1,56 @@
+# =============================================================================
+# seal-ai .gitignore
+#
+# 提交原则：源码 + 产品运行必需的二进制进库，其余（数据集/产物/实验依赖）一律不进。
+# 故意保留在版本库里、不要加规则忽略的东西：
+#   vendor/   ort.min.js + ort-wasm-simd-threaded.wasm(.mjs)   10.95 MB  离线推理必需
+#   models/   sealnet_int8.onnx / sealnet.onnx / u2netp.onnx    10.36 MB  产品必需
+#   samples/  README 引用的效果图                                4.52 MB
+#   test_img/ 回归测试素材                                       1.13 MB
+#   train/*.py + train/eval/metrics.json  调参证据与 107 集回归数据
+# =============================================================================
+
+# ---------- 依赖 ----------
+# 无前导斜杠 => 匹配任意层级，可覆盖 test/node_modules（onnxruntime-node 二进制，294 MB）
+node_modules/
+node_modules.rar
+
+# ---------- 实验临时输出 ----------
+/test/tmp/
+
+
+# ---------- 修 .git 时备份出来的残缺仓库（189 MB，含废弃历史） ----------
+.git.broken/
+
+# ---------- 运行产物 / 实验截图 ----------
+/out/
+.screenshots/
+
+# ---------- 训练数据与日志 ----------
+# 121 张母版 + 合成样本，56.7 MB，可由 train/alpha/manifest.json 重新生成
+/train/alpha/
+train/log*.txt
+# eval 下的曲线图是生成物，只留 metrics.json
+/train/eval/*.png
+
+# ---------- IDE / 编辑器私有配置 ----------
+.hbuilderx/
+.vscode/
+.idea/
+.mastergo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ---------- 系统与通用杂项 ----------
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------- 导出包与备份 ----------
+*.zip
+*.bak

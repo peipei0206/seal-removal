@@ -1,0 +1,11 @@
+Copyright (c) 2026 seal-ai. All rights reserved.
+
+本仓库及其全部源码、模型、文档为专有软件，未经著作权人事先书面许可，
+任何人不得复制、修改、分发、再许可或用于商业用途。
+
+第三方组件遵循其各自许可：
+- vendor/ort.min.js 及 ONNX Runtime Web WASM（Microsoft，MIT License）
+- js/*.onnx 模型为自训练产物，随本仓库一并受上述专有条款约束
+
+免责声明：本工具用于辅助提取图像中的印章，使用者须自行确保其对相关
+图像的处置合法合规。作者不对因使用本软件产生的任何后果负责。

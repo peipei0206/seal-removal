@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>seal-ai canvas 读回基准</title>
+<body>
+<pre id="out">running…</pre>
+<script>
+/* 模拟 app.js 的热路径：在 1000×1000 画布上反复 getImageData→改动→putImageData
+   （画笔/合成/蒙版都在干这个）。对比「默认上下文」与「willReadFrequently」两档。 */
+function bench(label, willReadFrequently) {
+  var N = 20, W = 1000, H = 1000;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var ctx = cv.getContext('2d', willReadFrequently ? { willReadFrequently: true } : undefined);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.lineWidth = 12; ctx.strokeStyle = '#c0121f';
+  ctx.beginPath(); ctx.arc(W / 2, H / 2, 300, 0, 7); ctx.stroke();
+  // 预热
+  for (var w = 0; w < 3; w++) { var dw = ctx.getImageData(0, 0, W, H); ctx.putImageData(dw, 0, 0); }
+  var t0 = performance.now();
+  for (var i = 0; i < N; i++) {
+    var d = ctx.getImageData(0, 0, W, H);         // 读出
+    var px = d.data;
+    for (var k = 0; k < px.length; k += 448) px[k + 1] = (px[k + 1] + 1) & 255;  // 抽样改动
+    ctx.putImageData(d, 0, 0);                    // 写回
+    ctx.fillStyle = 'rgba(0,0,0,0.02)'; ctx.fillRect(0, 0, W, H);
+    ctx.getImageData(0, 0, W, H);                 // 再次读出
+  }
+  var t1 = performance.now();
+  return { label: label, total_ms: +(t1 - t0).toFixed(1), per_iter_ms: +((t1 - t0) / N).toFixed(2) };
+}
+var a = bench('default', false);
+var b = bench('willReadFrequently', true);
+var runs = [a, b];
+document.getElementById('out').textContent = JSON.stringify({
+  ua: navigator.userAgent,
+  runs: runs,
+  speedup_default_over_wrf: +(a.total_ms / b.total_ms).toFixed(2)
+}, null, 2);
+</script>

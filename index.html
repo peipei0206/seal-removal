@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>印章提取工作台 · 纸上印章转透明 PNG</title>
+  <link rel="stylesheet" href="css/style.css?v=30">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.2 13.12 10.46 16.57 10.52 13.81 12.59 14.82 15.88 12 13.9 9.18 15.88 10.19 12.59 7.44 10.52 10.88 10.46Z" fill="currentColor"/></svg></span>
+    <div class="brand-txt">
+      <h1>印章提取工作台</h1>
+      <p>纸上印章 → 透明 PNG · 全程本地处理 · 图片不上传</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="modelBadge" class="badge">模型未加载</span>
+    <button id="btnGuide" class="ghost">新手引导</button>
+  </div>
+</header>
+
+<main class="workbench">
+
+  <!-- 左：文件队列 -->
+  <aside class="col-files">
+    <div class="files-head">图片队列</div>
+    <ul id="thumbList" class="thumbs"></ul>
+    <div class="batch-actions">
+      <button id="btnProcessAll" class="ghost">全部处理</button>
+      <button id="btnZip" class="ghost">打包 ZIP</button>
+    </div>
+  </aside>
+
+  <!-- 中：画布 -->
+  <section class="col-stage">
+    <div class="toolbar">
+      <div class="seg" id="viewTabs">
+        <button data-view="result" class="on">结果</button>
+        <button data-view="source">原图</button>
+        <button data-view="mask">蒙版</button>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <div class="tb-group" title="自动处理已挪到右侧面板「自动处理」卡片里">
+        <button id="btnCompare" class="tb" title="左右拖动分割线，拿结果和原图逐笔对比">
+          <svg viewBox="0 0 16 16"><rect x="2" y="3" width="5.6" height="10" rx="1.2"/><rect x="8.4" y="3" width="5.6" height="10" rx="1.2"/></svg>
+          对比
+        </button>
+        <button id="btnMirror" class="tb" title="整页水平翻转，用来核对镜像章">
+          <svg viewBox="0 0 16 16"><path d="M7.2 3.5 2.6 12.5h4.6z"/><path d="M8.8 3.5 13.4 12.5H8.8"/><path d="M8 1.6v12.8" stroke-dasharray="1.6 1.8"/></svg>
+          镜像
+        </button>
+      </div>
+
+      <span class="tb-sep"></span>
+
+      <label class="tb-select" title="实尺预览 DPI：按 40mm×dpi 的实际像素显示结果，看导出清晰度（不影响导出）">
+        预览DPI
+        <select id="previewDpi">
+          <option value="fit">自适应</option>
+          <option value="150">150 dpi</option>
+          <option value="300">300 dpi</option>
+          <option value="600">600 dpi</option>
+        </select>
+      </label>
+
+      <span class="tb-spacer"></span>
+      <span id="imgMeta" class="meta">未选择图片</span>
+    </div>
+    <div id="stageBody" class="stage-body">
+      <div id="autoHint" class="autohint" hidden></div>
+      <canvas id="viewport"></canvas>
+
+      <!-- 画布左侧竖排工具条：画笔补笔 / 橡皮擦除 / 撤销 / 对比 / 适配 -->
+      <div class="rail" id="toolRail">
+        <button class="rail-btn" data-tool="brush" aria-label="画笔">
+          <svg viewBox="0 0 18 18"><path d="M11.6 3.2 14.8 6.4 6.4 14.8H3.2v-3.2z"/><path d="M10.2 4.6l3.2 3.2"/></svg>
+        </button>
+        <button class="rail-btn" data-tool="eraser" aria-label="橡皮">
+          <svg viewBox="0 0 18 18"><path d="M6.2 14.6h8.6"/><path d="M4.4 10.4 10 4.8a1.2 1.2 0 0 1 1.7 0l2.3 2.3a1.2 1.2 0 0 1 0 1.7L9 14.6H5.9L4.4 13a1.2 1.2 0 0 1 0-1.7z"/><path d="M7.4 7.4 12 12"/></svg>
+        </button>
+        <button class="rail-btn" data-tool="undo" aria-label="撤销">
+          <svg viewBox="0 0 18 18"><path d="M6.2 5.2H3.2v-3"/><path d="M3.4 5.2A6 6 0 1 1 3.6 12.4"/></svg>
+        </button>
+        <span class="rail-sep"></span>
+        <button class="rail-btn" data-tool="wand" aria-label="魔棒选取">
+          <svg viewBox="0 0 18 18"><path d="M3.2 14.8 10.6 7.4"/><path d="M12.7 3.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg>
+        </button>
+        <button class="rail-btn" data-tool="eyedrop" aria-label="吸管取色">
+          <svg viewBox="0 0 18 18"><path d="M14.4 3.6a2 2 0 0 0-2.8 0l-1.4 1.4-.8-.8-1.1 1.1.8.8-5 5V15h3.8l5-5 .8.8 1.1-1.1-.8-.8 1.4-1.4a2 2 0 0 0 0-2.8z"/></svg>
+        </button>
+        <span class="rail-sep"></span>
+        <button class="rail-btn" data-act="compare" aria-label="对比">
+          <svg viewBox="0 0 18 18"><rect x="2.4" y="4" width="5.6" height="10" rx="1.2"/><rect x="10" y="4" width="5.6" height="10" rx="1.2"/></svg>
+        </button>
+        <button class="rail-btn" data-act="fit" aria-label="适配">
+          <svg viewBox="0 0 18 18"><path d="M6.6 2.8H2.8v3.8"/><path d="M11.4 2.8h3.8v3.8"/><path d="M6.6 15.2H2.8v-3.8"/><path d="M11.4 15.2h3.8v-3.8"/></svg>
+        </button>
+      </div>
+      <div class="rail-tip" id="railTip"></div>
+      <div class="rail-size" id="railSize">
+        <span>笔头</span>
+        <input type="range" id="sBrush" min="2" max="60" value="14">
+        <b id="vBrush">14</b>
+      </div>
+
+      <!-- 选区操作条：魔棒选中后可填充/擦除 -->
+      <div class="sel-bar" id="selBar" hidden>
+        <span class="sel-title">填色</span>
+        <input type="color" id="fillColor" value="#cf0f1c" title="填充色">
+        <button class="sel-btn primary" data-selact="auto" title="自动选中印章的墨迹（圈/字/星）并用填充色填整章，无需手动魔棒">自动填色</button>
+        <button class="sel-btn primary" data-selact="holes" title="自动识别整章墨迹，把墨迹内部被墨包围的小空洞/缺口补上并填成填充色（保留圈内大背景与应有的镂空）">补空洞</button>
+        <button class="sel-btn primary" data-selact="solidify" title="实心化：把半透明/稀疏的淡印泥也并入纯色，内部小孔一并补实，得到干净实心电子章（保留字形，不重绘）">实心化</button>
+        <span class="sel-vsep"></span>
+        <button class="sel-btn" data-selact="fill" title="用所选颜色填充当前选区">填充选区</button>
+        <button class="sel-btn" data-selact="erase" title="擦除选区内内容">擦除</button>
+        <button class="sel-btn" data-selact="none" title="取消选区">取消</button>
+        <span class="sel-vsep"></span>
+        <label class="sel-str">强度 <input type="range" id="sFill" min="0" max="100" value="100"><b id="vFill">100</b></label>
+      </div>
+
+      <div id="emptyHint" class="empty">
+        <div class="empty-card">
+          <span class="empty-logo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.8" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.2 13.12 10.46 16.57 10.52 13.81 12.59 14.82 15.88 12 13.9 9.18 15.88 10.19 12.59 7.44 10.52 10.88 10.46Z" fill="currentColor"/></svg></span>
+          <span class="empty-t">把图片拖到这里</span>
+          <span class="empty-s">印章图片 · 也可以 Ctrl+V 粘贴截图</span>
+          <span class="empty-tip">支持 JPG / PNG / WebP · 一张图一枚章效果最好</span>
+        </div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <div id="busy" class="busy"><span class="spinner"></span><span id="busyMsg">处理中…</span><button id="busyCancel" class="busy-x" hidden>取消</button></div>
+    </div>
+    <div class="stage-foot">
+      <span id="statusText">就绪</span>
+      <span id="perfText"></span>
+    </div>
+  </section>
+
+  <!-- 右：参数 -->
+  <aside class="col-panel">
+
+    <section class="card">
+      <h2>一键预设<button class="hdot" data-guide="4" title="常用档 + 疑难强档，各自适合什么图">?</button></h2>
+      <button id="btnSmartFix" class="smartfix-btn" title="自动修复：把淡章/老章/斑驳章/压在黑字上的章，一键修成干净实心的电子章">
+        <b>一键智能修复</b><span>淡章 · 老章 · 斑驳 · 压字 → 干净实心电子章</span>
+      </button>
+      <div class="presets two" id="presetRow">
+        <button data-preset="raw"><b>忠实去底</b><span>1:1 保原样 · 推荐</span></button>
+        <button data-preset="std" class="on"><b>标准透明</b><span>效果 · 推荐</span></button>
+        <button data-preset="hybrid"><b>质感清晰</b><span>保印泥质感</span></button>
+        <button data-preset="faint"><b>淡章加重</b><span>提实补断</span></button>
+        <button data-preset="overtext"><b>压在黑字上</b><span>只取红墨</span></button>
+        <button data-preset="auto"><b>自动匹配</b><span>按图选档</span></button>
+        <button data-preset="extreme"><b>极限救章</b><span>斑驳老章提实</span></button>
+        <button data-preset="ringfix"><b>断环缝合</b><span>缺口补成圆</span></button>
+        <button data-preset="refix"><b>保真补章</b><span>忠实底+补环补星  · 推荐</span></button>
+        <button data-preset="reblur"><b>重糊高清</b><span>拍照去阴影</span></button>
+        <button data-preset="solid"><b>保真实心章</b><span>一键实心红 · 免手动</span></button>
+      </div>
+    </section>
+
+    <details class="card fold-card" id="adjustCard">
+      <summary>高级设置<span class="fold-tip" id="adjustTip">点开再调</span><button class="hdot" data-guide="5" title="每个滑块什么时候该动">?</button></summary>
+
+      <label class="switch">
+        <input type="checkbox" id="microToggle" checked>
+        <span class="track"><i></i></span>
+        <span class="switch-txt">小字 / 编号单独处理（1~2px 小字按笔画结构单独算）</span>
+      </label>
+
+      <div class="sl-group">
+        <h3 class="sl-title">基础</h3>
+        <div class="slider">
+          <div class="slider-top"><span>灵敏度</span><b id="vSens">58</b></div>
+          <input type="range" id="sSens" min="0" max="100" value="58">
+          <p class="hint">小一点更保守（少留纸雾），大一点更吃淡墨</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>淡墨提实</span><b id="vStrength">32</b></div>
+          <input type="range" id="sStrength" min="0" max="100" value="32">
+          <p class="hint">把半透明的淡笔画拉实，老章、淡章往右拉</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>提实强度</span><b id="vRepush">100</b></div>
+          <input type="range" id="sRepush" min="0" max="100" value="100">
+          <p class="hint">只对「保真补章」等保真档生效：把淡而半透明的字提到实心；0 = 不提实（文字 1:1 保真）</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>边缘过渡</span><b id="vSoft">72</b></div>
+          <input type="range" id="sSoft" min="0" max="100" value="72">
+          <p class="hint">越大边缘越柔和，放大不锯齿</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>边缘收锋</span><b id="vCrisp">28</b></div>
+          <input type="range" id="sCrisp" min="0" max="100" value="28">
+          <p class="hint">砍掉外沿一圈半透明糊边，让轮廓干脆、笔画不虚胖</p>
+        </div>
+      </div>
+
+      <details class="fold" open>
+        <summary>细节修正 <span class="fold-tip">断线 / 噪点 / 笔画粗细</span></summary>
+        <div class="slider">
+          <div class="slider-top"><span>断线连接</span><b id="vBridge">32</b></div>
+          <input type="range" id="sBridge" min="0" max="100" value="32">
+          <p class="hint">只补笔画断口，不往轮廓外撑</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>去杂点</span><b id="vDesp">45</b></div>
+          <input type="range" id="sDesp" min="0" max="100" value="45">
+          <p class="hint">清碎红点、纸屑、扫描噪点</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>圆外清场</span><b id="vTrim">开</b></div>
+          <input type="range" id="sTrim" min="0" max="100" value="60">
+          <p class="hint">圆章按拟合出的圆环清掉环外的渗墨、手抹痕迹、双线外影。方章不成圈会自动跳过；拉到 0 = 关</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>笔画保真</span><b id="vNarrow">58</b></div>
+          <input type="range" id="sNarrow" min="0" max="100" value="58">
+          <p class="hint">照片糊会把笔画撑粗：自动按笔画自身浓度收掉糊边，字不变形。0 = 关闭</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>笔画粗细</span><b id="vWeight">原样</b></div>
+          <input type="range" id="sWeight" min="-100" max="100" step="5" value="-15">
+          <p class="hint">照片糊导致编号、细字变粗 → 往左收；笔画太细看不清 → 往右加</p>
+        </div>
+        <div class="slider">
+          <div class="slider-top"><span>印色归一化</span><b id="vColorize">26</b></div>
+          <input type="range" id="sColorize" min="0" max="100" value="26">
+          <p class="hint">0 = 保留原印色（留证比对），100 = 统一成标准红</p>
+        </div>
+      </details>
+    </details>
+
+    <section class="card" id="autoCard">
+      <h2>自动处理<button class="hdot" data-guide="3" title="这四个开关管什么">?</button></h2>
+      <div class="auto-list">
+        <button id="btnRoi" class="opt-switch on" title="按墨迹外接框算 ROI 收紧再抠：长边回到 1600px 以内时保留 2 倍超采样">
+          <span class="opt-ico"><svg viewBox="0 0 16 16"><path d="M5 2.2v3.6H2.2"/><path d="M11 2.2v3.6h2.8"/><path d="M5 13.8v-3.6H2.2"/><path d="M11 13.8v-3.6h2.8"/></svg></span>
+          <span class="opt-name">自动收框</span>
+          <span class="opt-track"><i></i></span>
+        </button>
+        <button id="btnSplit" class="opt-switch on" title="一个框里有多枚章时，按彩色墨迹连通块自动拆成多个输出（一页多章）">
+          <span class="opt-ico"><svg viewBox="0 0 16 16"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1"/><rect x="9" y="9" width="4.8" height="4.8" rx="1"/></svg></span>
+          <span class="opt-name">一页多章</span>
+          <span class="opt-track"><i></i></span>
+        </button>
+        <button id="btnDeskew" class="opt-switch on" title="按正文的倾斜角度把整页转正：歪着拍的扫描件抠出来章是正的（没有正文时不转）">
+          <span class="opt-ico"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13.4 2.4v2.8h-2.8"/></svg></span>
+          <span class="opt-name">自动摆正</span>
+          <span class="opt-track"><i></i></span>
+        </button>
+        <button id="btnPreset" class="opt-switch" title="按图里的章自动挑一套预设（干净锐利→标准透明；偏糊老章→质感清晰；锐利扫描件→扫描件；墨淡→淡章加重；压在正文→压在黑字上；蓝墨→蓝章）">
+          <span class="opt-ico"><svg viewBox="0 0 16 16"><path d="M8 2.2 9.5 6.5 13.8 8 9.5 9.5 8 13.8 6.5 9.5 2.2 8 6.5 6.5z"/></svg></span>
+          <span class="opt-name">自动预设</span>
+          <span class="opt-track"><i></i></span>
+        </button>
+      </div>
+      <p class="hint">点开关切换开 / 关，亮色的才是开着。默认四个全开。</p>
+    </section>
+
+    <section class="card">
+      <h2>印章颜色<button class="hdot" data-guide="6" title="红章/蓝章、要不要归一化">?</button></h2>
+      <div class="seg full" id="colorSeg">
+        <button data-mode="auto" class="on">自动</button>
+        <button data-mode="red">红章</button>
+        <button data-mode="blue">蓝章</button>
+      </div>
+      <div class="row">
+        <label>归一化目标色</label>
+        <div class="row-right">
+          <input type="color" id="colorPick" value="#cf0f1c">
+          <span class="tiny">印色归一化拉高后用它统一印色</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card sticky-export">
+      <div class="slim-row">
+        <select id="outSize">
+          <option value="orig">原图分辨率</option>
+          <option value="472">40mm 标准</option>
+          <option value="496">42mm 标准</option>
+        </select>
+        <select id="outDpi" title="导出 dpi：决定 40/42mm 章的输出像素，并写进 PNG 供打印">
+          <option value="150">150 dpi</option>
+          <option value="300" selected>300 dpi</option>
+          <option value="600">600 dpi</option>
+        </select>
+        <button id="btnDownload" class="primary">下载透明 PNG</button>
+        <button id="btnMask" class="ghost">蒙版</button>
+      </div>
+      <div class="slim-links">
+        <button id="btnRebuild" class="link">按文字重建（残章补完整）</button>
+        <button id="btnSetRef" class="link">设为参考样章</button>
+        <button id="btnRepair" class="link">用参考样章修复（同章补缺）</button>
+        <button id="btnReset" class="link">恢复默认参数</button>
+      </div>
+      <p class="hint" id="refName" hidden></p>
+    </section>
+
+    <details class="card fold-card" id="engineCard">
+      <summary>抠图引擎（进阶）<span class="fold-tip" id="engineFoldTip">经典算法 · 模型未加载</span><button class="hdot" data-guide="7" title="经典算法和模型分割怎么选">?</button></summary>
+      <div class="seg full" id="engineSeg">
+        <button data-engine="classic" class="on">经典算法</button>
+        <button data-engine="ai">模型分割</button>
+      </div>
+      <p class="hint">经典算法对细线、编号最稳也最快；模型分割用的是自己训练的 SealNet（笔画级 alpha），糊图、淡章、偏色时更抗噪，单张约 0.7 秒。</p>
+      <div class="row">
+        <label>分割模型</label>
+        <div class="row-right"><select id="modelSel"></select></div>
+      </div>
+      <p class="hint" id="modelHint">SealNet 是印章专用模型（推荐）；u2netp 是通用显著性模型，只留着对比用</p>
+      <label class="switch">
+        <input type="checkbox" id="locateToggle">
+        <span class="track"><i></i></span>
+        <span class="switch-txt">AI 自动定位印章区域（自动裁切 / 多章分块）</span>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="aiSlideToggle">
+        <span class="track"><i></i></span>
+        <span class="switch-txt">滑窗定位（原生尺度逐窗找章：多章页少丢章、正文不误检；慢一些）</span>
+      </label>
+    </details>
+
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div id="rebuild" class="modal">
+  <div class="modal-box rb-box">
+    <h3>按文字重建（重绘，不是抠图）</h3>
+    <p>抠图只能搬源图里已有的像素；源图上被打成散点、缺笔画的章，抠完一定是断的。这里按同一枚章的几何规矩重新排版：外径、环宽、星径、文字环绕角度都按国标，输出 300dpi 透明 PNG。</p>
+
+    <div class="rb-grid">
+      <label>单位名称（环绕）<input id="rbText" type="text" placeholder="例如：北京德南科技有限公司"></label>
+      <label>下方章名<input id="rbSub" type="text" placeholder="例如：合同专用章（没有可留空）"></label>
+      <label>底部编号<input id="rbNo" type="text" placeholder="例如：1101050918773（没有可留空）"></label>
+      <label>外径（mm）<input id="rbMm" type="number" value="40" min="30" max="60" step="0.5"></label>
+    </div>
+
+    <div class="rb-row">
+      <label class="rb-check"><input id="rbStar" type="checkbox" checked> 中央五角星</label>
+      <label class="rb-check"><input id="rbDouble" type="checkbox" checked> 双环（内细线）</label>
+      <span class="rb-color">印色 <input id="rbColor" type="color" value="#cf0f1c"></span>
+    </div>
+
+    <div class="rb-preview"><canvas id="rbCanvas" width="236" height="236"></canvas><span id="rbMeta" class="tiny">40mm / 472×472 px</span></div>
+
+    <p class="rb-tip">预览是 1/2 尺寸的示意；下载的是 <b id="rbSizeTxt">472×472</b> 的透明 PNG。</p>
+
+    <label class="rb-confirm"><input id="rbConfirm" type="checkbox"> 我确认该印章是本单位的已备案印章，仅用于本单位电子文档</label>
+
+    <div class="rb-actions">
+      <button id="rbCancel" class="ghost">取消</button>
+      <button id="rbSave" class="primary" disabled>生成并下载 PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新手引导：遮罩 + 高亮框 + 气泡，文案由 js/guide.js 提供 -->
+<div id="guide" class="guide" aria-hidden="true">
+  <div class="guide-mask"></div>
+  <div class="guide-hole"></div>
+  <div class="guide-pop" role="dialog" aria-modal="true">
+    <div class="guide-top">
+      <span class="guide-step" id="guideStep">第 1 / 9 步</span>
+      <button class="guide-x" id="guideClose" title="关闭（Esc）">×</button>
+    </div>
+    <h3 id="guideTitle"></h3>
+    <p class="guide-desc" id="guideDesc"></p>
+    <div class="guide-tip" id="guideTip"></div>
+    <div class="guide-foot">
+      <button class="link" id="guideList">看全部功能</button>
+      <span class="guide-nav">
+        <button class="ghost" id="guidePrev">上一步</button>
+        <button class="primary" id="guideNext">下一步</button>
+      </span>
+    </div>
+    <label class="guide-never"><input type="checkbox" id="guideNever"> 以后不再自动弹出</label>
+  </div>
+</div>
+
+<div id="guideListBox" class="guide">
+  <div class="guide-mask"></div>
+  <div class="guide-sheet">
+    <div class="guide-top">
+      <span class="guide-step">全部功能（点一条直接跳到对应位置）</span>
+      <button class="guide-x" id="guideListClose" title="关闭">×</button>
+    </div>
+    <ol class="guide-rows" id="guideRows"></ol>
+    <p class="warn">只用于处理本单位已备案的合法印章。私自制作、冒用公章属于违法行为。</p>
+  </div>
+</div>
+
+<script src="js/classic.js?v=58"></script>
+<script src="js/roi.js?v=6"></script>
+<script src="js/skew.js?v=0"></script>
+<script src="js/png.js?v=0"></script>
+<script src="js/onnx.js?v=7"></script>
+<script src="js/zip.js?v=1"></script>
+<script src="js/rebuild.js?v=0"></script>
+<script src="js/preset.js?v=6"></script>
+<script src="js/smartfix.js?v=13"></script>
+<script src="js/repair.js?v=0"></script>
+  <script src="js/app.js?v=101"></script>
+<script src="js/guide.js?v=18"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

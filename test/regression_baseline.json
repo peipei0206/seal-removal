@@ -1,0 +1,954 @@
+{
+ "实拍7": [
+  {
+   "file": "u1.png",
+   "route": "flatten"
+  },
+  {
+   "file": "u2.png",
+   "route": "rebuild"
+  },
+  {
+   "file": "u3.png",
+   "route": "clean"
+  },
+  {
+   "file": "u4.png",
+   "route": "clean"
+  },
+  {
+   "file": "u5.png",
+   "route": "rebuild"
+  },
+  {
+   "file": "u6.png",
+   "route": "clean"
+  },
+  {
+   "file": "u7.png",
+   "route": "clean"
+  }
+ ],
+ "常规11": [
+  {
+   "file": "test/tmp/_2a39.png",
+   "route": "rebuild"
+  },
+  {
+   "file": "samples/原本章.png",
+   "route": "flatten"
+  },
+  {
+   "file": "samples/测试章/01_圆形红章_干净扫描.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/02_圆形蓝章_干净扫描.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/03_圆形淡章_印油不足.png",
+   "route": "fade"
+  },
+  {
+   "file": "samples/测试章/04_椭圆_合同专用章.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/05_方形_发票专用章.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/06_条形_法定代表人章.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/07_圆章_压在正文上.png",
+   "route": "overtext"
+  },
+  {
+   "file": "samples/测试章/08_手机拍照_倾斜带阴影.png",
+   "route": "clean"
+  },
+  {
+   "file": "samples/测试章/09_圆章_斑驳老章.png",
+   "route": "clean"
+  }
+ ],
+ "特殊10": [
+  {
+   "file": "B1_断环.png",
+   "route": "rebuild",
+   "covRec": 0.82,
+   "ratio": 0.989
+  },
+  {
+   "file": "B2_断环_三段.png",
+   "route": "rebuild",
+   "covRec": 0.72,
+   "ratio": 1.006
+  },
+  {
+   "file": "B3_断环_淡墨.png",
+   "route": "rebuild",
+   "covRec": 0.66,
+   "ratio": 0.793
+  },
+  {
+   "file": "F1_重灰雾.png",
+   "route": "fog",
+   "covRec": 0.485,
+   "ratio": 0.536
+  },
+  {
+   "file": "F2_重灰雾_深.png",
+   "route": "fog",
+   "covRec": 0.381,
+   "ratio": 0.418
+  },
+  {
+   "file": "F3_重灰雾_淡章.png",
+   "route": "fog",
+   "covRec": 0.106,
+   "ratio": 0.039
+  },
+  {
+   "file": "S1_钢印.png",
+   "route": "steel",
+   "covRec": 0.167,
+   "ratio": 0.237
+  },
+  {
+   "file": "S2_钢印_断环.png",
+   "route": "steel",
+   "covRec": 0.163,
+   "ratio": 0.243
+  },
+  {
+   "file": "S3_钢印_灰雾.png",
+   "route": "steel",
+   "covRec": 0.175,
+   "ratio": 0.258
+  },
+  {
+   "file": "S4_钢印_弱光.png",
+   "route": "steel",
+   "covRec": 0.221,
+   "ratio": 0.391
+  }
+ ],
+ "特殊10_avg": {
+  "covRec": 0.39,
+  "ratio": 0.491
+ },
+ "faded100": [
+  {
+   "file": "001_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.557,
+   "ratio": 1.286,
+   "fcovRec": 0.829,
+   "fcovPrec": 0.729
+  },
+  {
+   "file": "002_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.681,
+   "ratio": 1.353,
+   "fcovRec": 0.777,
+   "fcovPrec": 0.647
+  },
+  {
+   "file": "003_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.682,
+   "ratio": 1.271,
+   "fcovRec": 0.794,
+   "fcovPrec": 0.673
+  },
+  {
+   "file": "004_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.538,
+   "ratio": 1.263,
+   "fcovRec": 0.747,
+   "fcovPrec": 0.72
+  },
+  {
+   "file": "005_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.593,
+   "ratio": 1.604,
+   "fcovRec": 0.874,
+   "fcovPrec": 0.722
+  },
+  {
+   "file": "006_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.61,
+   "ratio": 1.489,
+   "fcovRec": 0.872,
+   "fcovPrec": 0.733
+  },
+  {
+   "file": "007_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.684,
+   "ratio": 1.609,
+   "fcovRec": 0.848,
+   "fcovPrec": 0.562
+  },
+  {
+   "file": "008_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.502,
+   "ratio": 1.214,
+   "fcovRec": 0.758,
+   "fcovPrec": 0.708
+  },
+  {
+   "file": "009_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.629,
+   "ratio": 1.458,
+   "fcovRec": 0.904,
+   "fcovPrec": 0.805
+  },
+  {
+   "file": "010_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.58,
+   "ratio": 1.196,
+   "fcovRec": 0.817,
+   "fcovPrec": 0.856
+  },
+  {
+   "file": "011_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.627,
+   "ratio": 1.393,
+   "fcovRec": 0.863,
+   "fcovPrec": 0.794
+  },
+  {
+   "file": "012_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.571,
+   "ratio": 1.178,
+   "fcovRec": 0.829,
+   "fcovPrec": 0.939
+  },
+  {
+   "file": "013_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.565,
+   "ratio": 1.241,
+   "fcovRec": 0.861,
+   "fcovPrec": 0.715
+  },
+  {
+   "file": "014_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.648,
+   "ratio": 1.443,
+   "fcovRec": 0.808,
+   "fcovPrec": 0.789
+  },
+  {
+   "file": "015_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.737,
+   "ratio": 1.204,
+   "fcovRec": 0.782,
+   "fcovPrec": 0.709
+  },
+  {
+   "file": "016_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.682,
+   "ratio": 1.684,
+   "fcovRec": 0.913,
+   "fcovPrec": 0.683
+  },
+  {
+   "file": "017_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.538,
+   "ratio": 1.379,
+   "fcovRec": 0.835,
+   "fcovPrec": 0.764
+  },
+  {
+   "file": "018_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.503,
+   "ratio": 1.515,
+   "fcovRec": 0.693,
+   "fcovPrec": 0.677
+  },
+  {
+   "file": "019_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.695,
+   "ratio": 1.229,
+   "fcovRec": 0.829,
+   "fcovPrec": 0.725
+  },
+  {
+   "file": "020_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.71,
+   "ratio": 1.343,
+   "fcovRec": 0.783,
+   "fcovPrec": 0.683
+  },
+  {
+   "file": "021_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.541,
+   "ratio": 1.346,
+   "fcovRec": 0.812,
+   "fcovPrec": 0.906
+  },
+  {
+   "file": "022_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.566,
+   "ratio": 1.3,
+   "fcovRec": 0.887,
+   "fcovPrec": 0.775
+  },
+  {
+   "file": "023_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.625,
+   "ratio": 1.04,
+   "fcovRec": 0.759,
+   "fcovPrec": 0.678
+  },
+  {
+   "file": "024_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.683,
+   "ratio": 1.518,
+   "fcovRec": 0.851,
+   "fcovPrec": 0.698
+  },
+  {
+   "file": "025_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.572,
+   "ratio": 1.393,
+   "fcovRec": 0.931,
+   "fcovPrec": 0.726
+  },
+  {
+   "file": "026_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.593,
+   "ratio": 1.563,
+   "fcovRec": 0.855,
+   "fcovPrec": 0.614
+  },
+  {
+   "file": "027_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.616,
+   "ratio": 1.903,
+   "fcovRec": 0.7,
+   "fcovPrec": 0.501
+  },
+  {
+   "file": "028_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.538,
+   "ratio": 1.591,
+   "fcovRec": 0.845,
+   "fcovPrec": 0.735
+  },
+  {
+   "file": "029_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.549,
+   "ratio": 1.949,
+   "fcovRec": 0.807,
+   "fcovPrec": 0.663
+  },
+  {
+   "file": "030_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.539,
+   "ratio": 1.084,
+   "fcovRec": 0.808,
+   "fcovPrec": 0.961
+  },
+  {
+   "file": "031_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.623,
+   "ratio": 1.419,
+   "fcovRec": 0.914,
+   "fcovPrec": 0.751
+  },
+  {
+   "file": "032_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.615,
+   "ratio": 1.258,
+   "fcovRec": 0.903,
+   "fcovPrec": 0.963
+  },
+  {
+   "file": "033_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.559,
+   "ratio": 1.45,
+   "fcovRec": 0.719,
+   "fcovPrec": 0.665
+  },
+  {
+   "file": "034_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.57,
+   "ratio": 1.505,
+   "fcovRec": 0.815,
+   "fcovPrec": 0.681
+  },
+  {
+   "file": "035_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.671,
+   "ratio": 1.165,
+   "fcovRec": 0.722,
+   "fcovPrec": 0.731
+  },
+  {
+   "file": "036_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.708,
+   "ratio": 1.091,
+   "fcovRec": 0.939,
+   "fcovPrec": 0.777
+  },
+  {
+   "file": "037_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.573,
+   "ratio": 1.236,
+   "fcovRec": 0.828,
+   "fcovPrec": 0.743
+  },
+  {
+   "file": "038_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.601,
+   "ratio": 1.461,
+   "fcovRec": 0.869,
+   "fcovPrec": 0.742
+  },
+  {
+   "file": "039_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.571,
+   "ratio": 1.376,
+   "fcovRec": 0.864,
+   "fcovPrec": 0.917
+  },
+  {
+   "file": "040_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.707,
+   "ratio": 1.57,
+   "fcovRec": 0.845,
+   "fcovPrec": 0.633
+  },
+  {
+   "file": "041_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.473,
+   "ratio": 1.045,
+   "fcovRec": 0.785,
+   "fcovPrec": 0.852
+  },
+  {
+   "file": "042_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.639,
+   "ratio": 1.429,
+   "fcovRec": 0.88,
+   "fcovPrec": 0.741
+  },
+  {
+   "file": "043_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.566,
+   "ratio": 1.39,
+   "fcovRec": 0.885,
+   "fcovPrec": 0.746
+  },
+  {
+   "file": "044_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.472,
+   "ratio": 1.512,
+   "fcovRec": 0.777,
+   "fcovPrec": 0.72
+  },
+  {
+   "file": "045_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.617,
+   "ratio": 1.602,
+   "fcovRec": 0.865,
+   "fcovPrec": 0.631
+  },
+  {
+   "file": "046_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.512,
+   "ratio": 1.528,
+   "fcovRec": 0.831,
+   "fcovPrec": 0.686
+  },
+  {
+   "file": "047_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.597,
+   "ratio": 1.558,
+   "fcovRec": 0.668,
+   "fcovPrec": 0.667
+  },
+  {
+   "file": "048_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.684,
+   "ratio": 1.328,
+   "fcovRec": 0.953,
+   "fcovPrec": 0.759
+  },
+  {
+   "file": "049_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.464,
+   "ratio": 1.144,
+   "fcovRec": 0.652,
+   "fcovPrec": 0.683
+  },
+  {
+   "file": "050_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.679,
+   "ratio": 1.603,
+   "fcovRec": 0.894,
+   "fcovPrec": 0.613
+  },
+  {
+   "file": "051_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.603,
+   "ratio": 1.462,
+   "fcovRec": 0.837,
+   "fcovPrec": 0.649
+  },
+  {
+   "file": "052_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.712,
+   "ratio": 1.366,
+   "fcovRec": 0.915,
+   "fcovPrec": 0.626
+  },
+  {
+   "file": "053_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.578,
+   "ratio": 1.739,
+   "fcovRec": 0.632,
+   "fcovPrec": 0.629
+  },
+  {
+   "file": "054_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.629,
+   "ratio": 1.318,
+   "fcovRec": 0.69,
+   "fcovPrec": 0.922
+  },
+  {
+   "file": "055_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.547,
+   "ratio": 0.933,
+   "fcovRec": 0.901,
+   "fcovPrec": 0.918
+  },
+  {
+   "file": "056_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.607,
+   "ratio": 1.522,
+   "fcovRec": 0.69,
+   "fcovPrec": 0.586
+  },
+  {
+   "file": "057_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.679,
+   "ratio": 1.288,
+   "fcovRec": 0.689,
+   "fcovPrec": 0.71
+  },
+  {
+   "file": "058_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.663,
+   "ratio": 1.306,
+   "fcovRec": 0.928,
+   "fcovPrec": 0.772
+  },
+  {
+   "file": "059_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.491,
+   "ratio": 1.727,
+   "fcovRec": 0.864,
+   "fcovPrec": 0.703
+  },
+  {
+   "file": "060_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.588,
+   "ratio": 1.369,
+   "fcovRec": 0.913,
+   "fcovPrec": 0.777
+  },
+  {
+   "file": "061_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.592,
+   "ratio": 1.77,
+   "fcovRec": 0.859,
+   "fcovPrec": 0.648
+  },
+  {
+   "file": "062_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.555,
+   "ratio": 1.426,
+   "fcovRec": 0.869,
+   "fcovPrec": 0.714
+  },
+  {
+   "file": "063_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.574,
+   "ratio": 1.147,
+   "fcovRec": 0.774,
+   "fcovPrec": 0.703
+  },
+  {
+   "file": "064_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.728,
+   "ratio": 1.284,
+   "fcovRec": 0.776,
+   "fcovPrec": 0.764
+  },
+  {
+   "file": "065_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.619,
+   "ratio": 1.451,
+   "fcovRec": 0.91,
+   "fcovPrec": 0.648
+  },
+  {
+   "file": "066_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.614,
+   "ratio": 1.453,
+   "fcovRec": 0.698,
+   "fcovPrec": 0.594
+  },
+  {
+   "file": "067_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.598,
+   "ratio": 1.161,
+   "fcovRec": 0.793,
+   "fcovPrec": 0.833
+  },
+  {
+   "file": "068_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.576,
+   "ratio": 1.346,
+   "fcovRec": 0.882,
+   "fcovPrec": 0.759
+  },
+  {
+   "file": "069_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.545,
+   "ratio": 1.428,
+   "fcovRec": 0.814,
+   "fcovPrec": 0.741
+  },
+  {
+   "file": "070_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.619,
+   "ratio": 1.381,
+   "fcovRec": 0.805,
+   "fcovPrec": 0.598
+  },
+  {
+   "file": "071_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.63,
+   "ratio": 1.365,
+   "fcovRec": 0.892,
+   "fcovPrec": 0.766
+  },
+  {
+   "file": "072_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.541,
+   "ratio": 1.452,
+   "fcovRec": 0.836,
+   "fcovPrec": 0.673
+  },
+  {
+   "file": "073_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.63,
+   "ratio": 1.695,
+   "fcovRec": 0.899,
+   "fcovPrec": 0.645
+  },
+  {
+   "file": "074_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.547,
+   "ratio": 1.314,
+   "fcovRec": 0.78,
+   "fcovPrec": 0.727
+  },
+  {
+   "file": "075_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.638,
+   "ratio": 1.274,
+   "fcovRec": 0.813,
+   "fcovPrec": 0.65
+  },
+  {
+   "file": "076_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.621,
+   "ratio": 1.215,
+   "fcovRec": 0.858,
+   "fcovPrec": 0.864
+  },
+  {
+   "file": "077_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.558,
+   "ratio": 1.304,
+   "fcovRec": 0.862,
+   "fcovPrec": 0.692
+  },
+  {
+   "file": "078_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.601,
+   "ratio": 1.509,
+   "fcovRec": 0.77,
+   "fcovPrec": 0.672
+  },
+  {
+   "file": "079_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.449,
+   "ratio": 1.254,
+   "fcovRec": 0.751,
+   "fcovPrec": 0.637
+  },
+  {
+   "file": "080_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.589,
+   "ratio": 1.45,
+   "fcovRec": 0.864,
+   "fcovPrec": 0.692
+  },
+  {
+   "file": "081_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.614,
+   "ratio": 1.994,
+   "fcovRec": 0.831,
+   "fcovPrec": 0.693
+  },
+  {
+   "file": "082_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.549,
+   "ratio": 1.179,
+   "fcovRec": 0.858,
+   "fcovPrec": 0.862
+  },
+  {
+   "file": "083_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.498,
+   "ratio": 1.157,
+   "fcovRec": 0.818,
+   "fcovPrec": 0.735
+  },
+  {
+   "file": "084_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.543,
+   "ratio": 1.408,
+   "fcovRec": 0.88,
+   "fcovPrec": 0.711
+  },
+  {
+   "file": "085_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.586,
+   "ratio": 1.329,
+   "fcovRec": 0.929,
+   "fcovPrec": 0.779
+  },
+  {
+   "file": "086_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.65,
+   "ratio": 1.266,
+   "fcovRec": 0.869,
+   "fcovPrec": 0.691
+  },
+  {
+   "file": "087_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.531,
+   "ratio": 1.482,
+   "fcovRec": 0.903,
+   "fcovPrec": 0.79
+  },
+  {
+   "file": "088_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.618,
+   "ratio": 1.615,
+   "fcovRec": 0.875,
+   "fcovPrec": 0.735
+  },
+  {
+   "file": "089_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.728,
+   "ratio": 1.13,
+   "fcovRec": 0.87,
+   "fcovPrec": 0.794
+  },
+  {
+   "file": "090_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.657,
+   "ratio": 1.072,
+   "fcovRec": 0.938,
+   "fcovPrec": 0.804
+  },
+  {
+   "file": "091_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.56,
+   "ratio": 1.165,
+   "fcovRec": 0.708,
+   "fcovPrec": 0.754
+  },
+  {
+   "file": "092_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.421,
+   "ratio": 1.169,
+   "fcovRec": 0.68,
+   "fcovPrec": 0.643
+  },
+  {
+   "file": "093_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.505,
+   "ratio": 0.969,
+   "fcovRec": 0.784,
+   "fcovPrec": 0.897
+  },
+  {
+   "file": "094_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.595,
+   "ratio": 1.462,
+   "fcovRec": 0.783,
+   "fcovPrec": 0.636
+  },
+  {
+   "file": "095_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.577,
+   "ratio": 1.352,
+   "fcovRec": 0.846,
+   "fcovPrec": 0.838
+  },
+  {
+   "file": "096_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.583,
+   "ratio": 1.136,
+   "fcovRec": 0.764,
+   "fcovPrec": 0.905
+  },
+  {
+   "file": "097_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.562,
+   "ratio": 1.342,
+   "fcovRec": 0.687,
+   "fcovPrec": 0.972
+  },
+  {
+   "file": "098_老淡旧章.png",
+   "route": "rebuild",
+   "covRec": 0.626,
+   "ratio": 1.618,
+   "fcovRec": 0.904,
+   "fcovPrec": 0.706
+  },
+  {
+   "file": "099_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.543,
+   "ratio": 1.36,
+   "fcovRec": 0.883,
+   "fcovPrec": 0.741
+  },
+  {
+   "file": "100_老淡旧章.png",
+   "route": "fade",
+   "covRec": 0.599,
+   "ratio": 1.445,
+   "fcovRec": 0.903,
+   "fcovPrec": 0.675
+  }
+ ],
+ "faded100_avg": {
+  "covRec": 0.595,
+  "ratio": 1.381
+ },
+ "faded100_favg": {
+  "fcovRec": 0.826,
+  "fcovPrec": 0.733
+ }
+}

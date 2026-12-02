@@ -1,0 +1,15 @@
+{
+  "name": "seal-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "印章提取工作台：纸上印章 → 透明 PNG。纯前端、全离线、图片不出本机。",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "serve": "node serve.js --open",
+    "check": "node tools/check.js",
+    "smoke": "node tools/smoke.js",
+    "stamp": "node tools/stamp.js",
+    "test": "node tools/check.js && node tools/smoke.js"
+  }
+}
